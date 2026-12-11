@@ -16,7 +16,7 @@
             <DataGrid x:Name="DiakDataGrid" Grid.Column="1" />
         <StackPanel Grid.Column="0" Margin="10">
             <Label Content="Diakok" />
-            <Button Content="Diak Hozzaadas" Click="hozzaadButton_Click" Margin="0,0,0,10" />
+            
             
             <Label Content="Diak Vezetekneve" />
             <TextBox x:Name="vezeteknevTextBox" Margin="0,0,0,10" />
@@ -32,6 +32,8 @@
                 <ComboBoxItem Content="iOS" />
                 <ComboBoxItem Content="egyéb" />
             </ComboBox>
+            <Button Content="Diak Hozzaadas" Click="hozzaadButton_Click" Margin="0,0,0,10" />
+            <Button Content="Diak Törlése" Click="torolButton_Click" Margin="0,0,0,10" />
         </StackPanel>
 
     </Grid>

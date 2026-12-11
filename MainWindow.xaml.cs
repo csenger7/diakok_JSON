@@ -39,22 +39,42 @@ namespace diakok_JSON
                 MessageBox.Show($"Hiba történt a fájl olvasása során: {ex.Message}");
             }
 
+
+
     }
+             private void Kiir()
+        {
+            var options = new JsonSerializerOptions
+            {
+                WriteIndented = true,
+                Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping
+            };
+            string faljba = JsonSerializer.Serialize(diakok);
+            File.WriteAllText("diakok.json", faljba);
+        }
             private void hozzaadButton_Click(object sender, RoutedEventArgs e)
             {
                 Nev nev = new Nev(keresztnevTextBox.Text, vezeteknevTextBox.Text);
                 Diak ujDiak = new Diak(nev, emailTextBox.Text, int.Parse(zsebpénzTextBox.Text), telefonTipusComboBox.Text);
                 diakok.Add(ujDiak);
                 DiakDataGrid.Items.Refresh();
-            var options = new JsonSerializerOptions {
-                WriteIndented = true,
-                Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping
-
-            };
-            string faljba = JsonSerializer.Serialize(diakok);
-                File.WriteAllText("diakok.json", faljba);
+                Kiir();
 
 
         }
+        private void torolButton_Click(object sender, RoutedEventArgs e)
+        {
+            if (DiakDataGrid.SelectedItem is Diak selectedDiak)
+            {
+                diakok.Remove(selectedDiak);
+                DiakDataGrid.Items.Refresh();
+                Kiir();
+            }
+            else
+            {
+                MessageBox.Show("Kérlek, válassz ki egy diákot a törléshez!");
+            }
+        }
+
     }
 }

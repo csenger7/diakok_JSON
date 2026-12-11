@@ -38,6 +38,23 @@ namespace diakok_JSON
             {
                 MessageBox.Show($"Hiba történt a fájl olvasása során: {ex.Message}");
             }
+
+    }
+            private void hozzaadButton_Click(object sender, RoutedEventArgs e)
+            {
+                Nev nev = new Nev(keresztnevTextBox.Text, vezeteknevTextBox.Text);
+                Diak ujDiak = new Diak(nev, emailTextBox.Text, int.Parse(zsebpénzTextBox.Text), telefonTipusComboBox.Text);
+                diakok.Add(ujDiak);
+                DiakDataGrid.Items.Refresh();
+            var options = new JsonSerializerOptions {
+                WriteIndented = true,
+                Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping
+
+            };
+            string faljba = JsonSerializer.Serialize(diakok);
+                File.WriteAllText("diakok.json", faljba);
+
+
         }
     }
 }

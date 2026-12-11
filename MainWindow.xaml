@@ -13,7 +13,7 @@
         </Grid.ColumnDefinitions>
         
         
-            <DataGrid x:Name="DiakDataGrid" Grid.Column="1" />
+            <DataGrid x:Name="DiakDataGrid" Grid.Column="1" AutoGenerateColumns="True" SelectionChanged="kivalasztas" />
         <StackPanel Grid.Column="0" Margin="10">
             <Label Content="Diakok" />
             
@@ -22,6 +22,8 @@
             <TextBox x:Name="vezeteknevTextBox" Margin="0,0,0,10" />
             <Label Content="Diak Keresztneve" />
             <TextBox x:Name="keresztnevTextBox" Margin="0,0,0,10" />
+            <Label Content="Diak Telefonszáma" />
+            <TextBox x:Name="telefonszámTextBox" Margin="0,0,0,10" />
             <Label Content="Diak Emailcime" />
             <TextBox x:Name="emailTextBox" Margin="0,0,0,10" />
             <Label Content="Diak Zsebpénze" />
@@ -29,11 +31,12 @@
             <Label Content="Diak TelefonTípusa" />
             <ComboBox x:Name="telefonTipusComboBox" Margin="0,0,0,10" SelectedItem="1">
                 <ComboBoxItem Content="Android" />
-                <ComboBoxItem Content="iOS" />
+                <ComboBoxItem Content="Iphone" />
                 <ComboBoxItem Content="egyéb" />
             </ComboBox>
             <Button Content="Diak Hozzaadas" Click="hozzaadButton_Click" Margin="0,0,0,10" />
             <Button Content="Diak Törlése" Click="torolButton_Click" Margin="0,0,0,10" />
+            <Button Content="Diak Módosítása" Click="modositButton_Click" Margin="0,0,0,10" />
         </StackPanel>
 
     </Grid>
